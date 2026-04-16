@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso Restrito - Gestão de Metas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-slate-900 min-h-screen flex items-center justify-center p-6">
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-2xl p-10 border border-slate-200">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+            </div>
+            <h1 class="text-2xl font-black text-slate-900 uppercase tracking-tight">Portal de Metas</h1>
+            <p class="text-slate-500 text-sm mt-2">Acesso restrito aos vendedores autorizados.</p>
+        </div>
+        
+        <form id="loginForm" class="space-y-6">
+            <div>
+                <label class="block text-xs font-bold text-slate-400 uppercase mb-2 tracking-widest">Senha de Acesso</label>
+                <input type="password" id="password" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-slate-900 font-bold" placeholder="Digite sua senha">
+            </div>
+            <button type="submit" class="w-full bg-slate-900 text-white font-black py-4 rounded-xl hover:bg-black transition-all shadow-lg uppercase tracking-widest text-sm">Entrar no Portal</button>
+            <p id="error" class="text-red-500 text-xs font-bold text-center hidden uppercase">Senha incorreta. Tente novamente.</p>
+        </form>
+
+        <div class="mt-8 pt-6 border-t border-slate-100 text-center">
+            <p class="text-[10px] text-slate-400 font-medium uppercase tracking-widest">© 2026 - Gestão de Vendas SC</p>
+        </div>
+    </div>
+
+    <script>
+        const SENHA_CORRETA = "metas2026"; // Senha padrão (pode ser alterada)
+        
+        document.getElementById('loginForm').onsubmit = (e) => {
+            e.preventDefault();
+            const input = document.getElementById('password').value;
+            const error = document.getElementById('error');
+            
+            if (input === SENHA_CORRETA) {
+                sessionStorage.setItem('auth_metas', 'true');
+                window.location.href = 'index.html';
+            } else {
+                error.classList.remove('hidden');
+                document.getElementById('password').value = '';
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Plano de Metas - KARINA FERREIRA (SC)</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        @media print { .no-print { display: none; } body { background-color: white; padding: 0; margin: 0; } .card { box-shadow: none; border: 1px solid #e2e8f0; } }
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; font-size: 10px; color: #334155; }
+        .card { background: white; border-radius: 4px; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); margin-bottom: 0.5rem; padding: 0.6rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #e2e8f0; padding: 2px 4px; text-align: center; }
+        th { background-color: #f8fafc; font-weight: 700; color: #64748b; text-transform: uppercase; font-size: 7px; letter-spacing: 0.05em; }
+        .feriado-row { background-color: #fff1f2; color: #e11d48; font-weight: 700; }
+        .weekend-row { background-color: #f8fafc; color: #94a3b8; }
+        .highlight { font-weight: 700; color: #2563eb; }
+        .indicator-group { font-weight: 700; text-align: center; border-bottom: 1px solid #cbd5e1; }
+        .chart-container { width: 100%; height: 110px; margin-bottom: 0.4rem; }
+    </style>
+</head>
+<body class="p-4">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex justify-between items-end mb-4 border-b-2 border-slate-200 pb-3">
+            <div>
+                <h1 class="text-xl font-black text-slate-900 tracking-tight uppercase">Plano de Metas Individual</h1>
+                <p class="text-slate-500 font-semibold text-xs uppercase">Referência: <span class="text-blue-600">Abril / 2026</span></p>
+            </div>
+            <div class="text-right">
+                <p class="text-[7px] text-slate-400 uppercase font-black">Consultor de Vendas / Unidade</p>
+                <p class="text-lg font-black text-slate-900 leading-none">KARINA FERREIRA (SC)</p>
+                <p class="text-xs font-semibold text-slate-500">Unidade: SC</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-5 gap-2 mb-4">
+            <div class="card text-center border-t-2 border-slate-900"><p class="text-[7px] text-slate-400 uppercase font-black mb-1">Meta Faturamento</p><p class="text-sm font-black text-slate-900">R$ 1.008.161,28</p></div>
+            <div class="card text-center border-t-2 border-slate-900"><p class="text-[7px] text-slate-400 uppercase font-black mb-1">Meta Margem</p><p class="text-sm font-black text-slate-900">R$ 141.142,58</p></div>
+            <div class="card text-center border-t-2 border-blue-600"><p class="text-[7px] text-slate-400 uppercase font-black mb-1">Meta Positivação</p><p class="text-sm font-black text-blue-600">66%</p><p class="text-[8px] font-semibold text-slate-400">95 Clientes (145 Carteira)</p></div>
+            <div class="card text-center border-t-2 border-slate-900"><p class="text-[7px] text-slate-400 uppercase font-black mb-1">Média de Itens</p><p class="text-sm font-black text-slate-900">7.50</p></div>
+            <div class="card text-center border-t-2 border-slate-900"><p class="text-[7px] text-slate-400 uppercase font-black mb-1">Novos Clientes</p><p class="text-sm font-black text-slate-900">8</p></div>
+        </div>
+
+        <div class="card mb-4">
+            <h2 class="text-[9px] font-black text-slate-900 mb-2 uppercase border-l-2 border-slate-900 pl-2">Histórico de Performance</h2>
+            <div class="overflow-x-auto">
+                <table class="text-[8px]">
+                    <thead>
+                        <tr>
+                            <th rowspan="2" class="text-left bg-slate-50">Mês</th>
+                            <th colspan="3" class="indicator-group bg-slate-50/50">Faturamento</th>
+                            <th colspan="3" class="indicator-group bg-slate-50/50">Margem</th>
+                            <th colspan="3" class="indicator-group bg-slate-50/50">Positivação</th>
+                            <th colspan="3" class="indicator-group bg-slate-50/50">Média Itens</th>
+                            <th colspan="3" class="indicator-group bg-slate-50/50">Novos Clientes</th>
+                        </tr>
+                        <tr>
+                            <th>Meta</th><th>Real</th><th>%</th><th>Meta</th><th>Real</th><th>%</th><th>Meta</th><th>Real</th><th>%</th><th>Meta</th><th>Real</th><th>%</th><th>Meta</th><th>Real</th><th>%</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-historico"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-4">
+            <div class="col-span-5">
+                <div class="card h-full">
+                    <h2 class="text-[9px] font-black text-slate-900 mb-2 uppercase border-l-2 border-slate-900 pl-2">Planejamento Diário</h2>
+                    <table class="text-[8px]">
+                        <thead><tr><th>Data</th><th>Dia</th><th>Meta Diária (R$)</th><th>Clientes p/ dia</th></tr></thead>
+                        <tbody id="tabela-plano"></tbody>
+                    </table>
+                    <div class="mt-2 text-[7px] text-slate-400 font-bold uppercase flex justify-between">
+                        <span>Dias Úteis: <span class="text-slate-900">20</span></span>
+                        <span>Ticket Médio: <span class="text-slate-900">R$ 10.501,68</span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-span-7">
+                <div class="card h-full">
+                    <h2 class="text-[9px] font-black text-slate-900 mb-3 uppercase border-l-2 border-slate-900 pl-2">Evolução Realizada 2026</h2>
+                    <div class="chart-container"><canvas id="chart-fat"></canvas></div>
+                    <div class="chart-container"><canvas id="chart-mc"></canvas></div>
+                    <div class="chart-container"><canvas id="chart-posit"></canvas></div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-4 flex justify-center no-print pb-8"><button onclick="window.print()" class="bg-slate-900 text-white px-10 py-2 rounded font-black text-[10px] hover:bg-black shadow-lg uppercase tracking-widest">Imprimir Folha de Metas</button></div>
+    </div>
+    <script>
+        const data = {
+            "historico": [{"Periodo": "Fevereiro", "Meta_Fat": 1000000.0, "Realizado_Fat": 717168.13, "Pct_Fat": 0.7172, "Meta_MC": 140000.0, "Realizado_MC": 96662.35, "Pct_MC": 0.6904, "Meta_Posit": 111, "Realizado_Posit": 78, "Pct_Posit": 0.7027, "Meta_MI": 7.0, "Realizado_MI": 3.99, "Pct_MI": 0.5696, "Meta_NC": 8, "Realizado_NC": 3, "Pct_NC": 0.375}, {"Periodo": "Mar\u00e7o", "Meta_Fat": 900000.0, "Realizado_Fat": 914091.78, "Pct_Fat": 1.0157, "Meta_MC": 126000.0, "Realizado_MC": 143018.9, "Pct_MC": 1.1351, "Meta_Posit": 101, "Realizado_Posit": 83, "Pct_Posit": 0.8218, "Meta_MI": 7.0, "Realizado_MI": 4.29, "Pct_MI": 0.6127, "Meta_NC": 8, "Realizado_NC": 4, "Pct_NC": 0.5}, {"Periodo": "Abril", "Meta_Fat": 1008161.4428162742, "Realizado_Fat": 0.0, "Pct_Fat": 0.0, "Meta_MC": 141142.6019942784, "Realizado_MC": 0.0, "Pct_MC": 0.0, "Meta_Posit": 96, "Realizado_Posit": 0, "Pct_Posit": 0.0, "Meta_MI": 4.578169972675437, "Realizado_MI": 0.0, "Pct_MI": 0.0, "Meta_NC": 8, "Realizado_NC": 0, "Pct_NC": 0.0}],
+            "plano_diario": [{"data": "01/04", "dia_semana": "Quarta", "status": "TRABALHO", "meta_fat": 62261.74, "meta_atend": 6}, {"data": "02/04", "dia_semana": "Quinta", "status": "TRABALHO", "meta_fat": 43104.28, "meta_atend": 4}, {"data": "03/04", "dia_semana": "Sexta", "status": "FERIADO", "meta_fat": 0, "meta_atend": 0}, {"data": "04/04", "dia_semana": "S\u00e1bado", "status": "FDS", "meta_fat": 0, "meta_atend": 0}, {"data": "05/04", "dia_semana": "Domingo", "status": "FDS", "meta_fat": 0, "meta_atend": 0}, {"data": "06/04", "dia_semana": "Segunda", "status": "TRABALHO", "meta_fat": 79024.52, "meta_atend": 7}, {"data": "07/04", "dia_semana": "Ter\u00e7a", "status": "TRABALHO", "meta_fat": 28736.19, "meta_atend": 3}, {"data": "08/04", "dia_semana": "Quarta", "status": "TRABALHO", "meta_fat": 62261.74, "meta_atend": 6}, {"data": "09/04", "dia_semana": "Quinta", "status": "TRABALHO", "meta_fat": 43104.28, "meta_atend": 4}, {"data": "10/04", "dia_semana": "Sexta", "status": "TRABALHO", "meta_fat": 26341.51, "meta_atend": 2}, {"data": "11/04", "dia_semana": "S\u00e1bado", "status": "FDS", "meta_fat": 0, "meta_atend": 0}, {"data": "12/04", "dia_semana": "Domingo", "status": "FDS", "meta_fat": 0, "meta_atend": 0}, {"data": "13/04", "dia_semana": "Segunda", "status": "TRABALHO", "meta_fat": 79024.52, "meta_atend": 7}, {"data": "14/04", "dia_semana": "Ter\u00e7a", "status": "TRABALHO", "meta_fat": 28736.19, "meta_atend": 3}, {"data": "15/04", "dia_semana": "Quarta", "status": "TRABALHO", "meta_fat": 62261.74, "meta_atend": 6}, {"data": "16/04", "dia_semana": "Quinta", "status": "TRABALHO", "meta_fat": 43104.28, "meta_atend": 4}, {"data": "17/04", "dia_semana": "Sexta", "status": "TRABALHO", "meta_fat": 26341.51, "meta_atend": 2}, {"data": "18/04", "dia_semana": "S\u00e1bado", "status": "FDS", "meta_fat": 0, "meta_atend": 0}, {"data": "19/04", "dia_semana": "Domingo", "status": "FDS", "meta_fat": 0, "meta_atend": 0}, {"data": "20/04", "dia_semana": "Segunda", "status": "TRABALHO", "meta_fat": 79024.52, "meta_atend": 7}, {"data": "21/04", "dia_semana": "Ter\u00e7a", "status": "FERIADO", "meta_fat": 0, "meta_atend": 0}, {"data": "22/04", "dia_semana": "Quarta", "status": "TRABALHO", "meta_fat": 62261.74, "meta_atend": 6}, {"data": "23/04", "dia_semana": "Quinta", "status": "TRABALHO", "meta_fat": 43104.28, "meta_atend": 4}, {"data": "24/04", "dia_semana": "Sexta", "status": "TRABALHO", "meta_fat": 26341.51, "meta_atend": 2}, {"data": "25/04", "dia_semana": "S\u00e1bado", "status": "FDS", "meta_fat": 0, "meta_atend": 0}, {"data": "26/04", "dia_semana": "Domingo", "status": "FDS", "meta_fat": 0, "meta_atend": 0}, {"data": "27/04", "dia_semana": "Segunda", "status": "TRABALHO", "meta_fat": 79024.52, "meta_atend": 7}, {"data": "28/04", "dia_semana": "Ter\u00e7a", "status": "TRABALHO", "meta_fat": 28736.19, "meta_atend": 3}, {"data": "29/04", "dia_semana": "Quarta", "status": "TRABALHO", "meta_fat": 62261.74, "meta_atend": 6}, {"data": "30/04", "dia_semana": "Quinta", "status": "TRABALHO", "meta_fat": 43104.28, "meta_atend": 6}]
+        };
+        const fmtCur = (v) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
+        const fmtPct = (v) => (v * 100).toFixed(1) + '%';
+        const fmtNum = (v, d=0) => v.toFixed(d);
+
+        const tbodyHist = document.getElementById('tabela-historico');
+        data.historico.forEach(h => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${h.Periodo}</td><td>${fmtCur(h.Meta_Fat)}</td><td>${fmtCur(h.Realizado_Fat)}</td><td>${fmtPct(h.Pct_Fat)}</td><td>${fmtCur(h.Meta_MC)}</td><td>${fmtCur(h.Realizado_MC)}</td><td>${fmtPct(h.Pct_MC)}</td><td>${h.Meta_Posit}</td><td>${h.Realizado_Posit}</td><td>${fmtPct(h.Pct_Posit)}</td><td>${h.Meta_MI}</td><td>${fmtNum(h.Realizado_MI,2)}</td><td>${fmtPct(h.Pct_MI)}</td><td>${h.Meta_NC}</td><td>${h.Realizado_NC}</td><td>${fmtPct(h.Pct_NC)}</td>`;
+            tbodyHist.appendChild(tr);
+        });
+
+        const tbodyPlano = document.getElementById('tabela-plano');
+        data.plano_diario.forEach(d => {
+            const tr = document.createElement('tr');
+            if (d.status === 'FERIADO') { tr.className = 'feriado-row'; tr.innerHTML = `<td>${d.data}</td><td>${d.dia_semana}</td><td colspan="2" class="uppercase">FERIADO</td>`; }
+            else if (d.status === 'FDS') { tr.className = 'weekend-row'; tr.innerHTML = `<td>${d.data}</td><td>${d.dia_semana}</td><td>-</td><td>-</td>`; }
+            else { tr.innerHTML = `<td>${d.data}</td><td>${d.dia_semana}</td><td class="highlight text-right">${fmtCur(d.meta_fat)}</td><td class="highlight">${d.meta_atend}</td>`; }
+            tbodyPlano.appendChild(tr);
+        });
+
+        const chartOpts = (title) => ({ responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, title: { display: true, text: title, font: { size: 8, weight: '800' }, color: '#64748b' } }, scales: { y: { ticks: { font: { size: 6 } } }, x: { ticks: { font: { size: 6 } } } } });
+        new Chart(document.getElementById('chart-fat'), { type: 'bar', data: { labels: data.historico.map(h => h.Periodo), datasets: [{ data: data.historico.map(h => h.Realizado_Fat), backgroundColor: '#334155' }] }, options: chartOpts('FATURAMENTO REALIZADO') });
+        new Chart(document.getElementById('chart-mc'), { type: 'bar', data: { labels: data.historico.map(h => h.Periodo), datasets: [{ data: data.historico.map(h => h.Realizado_MC), backgroundColor: '#475569' }] }, options: chartOpts('MARGEM REALIZADA') });
+        new Chart(document.getElementById('chart-posit'), { type: 'line', data: { labels: data.historico.map(h => h.Periodo), datasets: [{ data: data.historico.map(h => h.Realizado_Posit), borderColor: '#2563eb', tension: 0.3 }] }, options: chartOpts('POSITIVAÇÃO REALIZADA') });
+    </script>
+</body>
+</html>
